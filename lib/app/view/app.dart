@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:tictactoe/counter/counter.dart';
 import 'package:tictactoe/l10n/l10n.dart';
+import 'package:tictactoe/tictactoe/tictactoe.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -16,7 +16,10 @@ class App extends StatelessWidget {
       ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const CounterPage(),
+      home: const TicTacToePage(),
+      routes: {
+        '/tictactoe': (context) => const TicTacToePage(),
+      },
     );
   }
 }

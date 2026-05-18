@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tictactoe/tictactoe/cubit/tictactoe_cubit.dart';
+import 'package:tictactoe/tictactoe/cubit/tictactoe_state.dart';
+
+class TicTacToeBoardView extends StatelessWidget {
+  const TicTacToeBoardView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final board = context.select<TicTacToeCubit, TicTacToeBoard>(
+      (bloc) => bloc.state.board,
+    );
+
+    return Container(
+      constraints: const BoxConstraints(
+        maxWidth: 300,
+        maxHeight: 300,
+      ),
+      child: GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: board.dimension,
+        ),
+        itemCount: board.cellsCount,
+        itemBuilder: (context, index) {
+          return GestureDetector(
+            onTap: () => context.read<TicTacToeCubit>().makeMove(index),
+            child: Container(
+              margin: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surface,
+                border: Border.all(
+                  color: Theme.of(context).colorScheme.onSurface,
+                  width: 1.5,
+                ),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Center(
+                child: Text(
+                  _getCellSymbol(board.cells[index]),
+                  style: TextStyle(
+                    fontSize: 48,
+                    fontWeight: FontWeight.bold,
+                    color: _getCellColor(context, board.cells[index]),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  String _getCellSymbol(Player player) {
+    switch (player) {
+      case Player.x:
+        return 'X';
+      case Player.o:
+        return 'O';
+      case Player.none:
+        return '';
+    }
+  }
+
+  Color _getCellColor(BuildContext context, Player player) {
+    switch (player) {
+      case Player.x:
+        return Theme.of(context).colorScheme.primary;
+      case Player.o:
+        return Theme.of(context).colorScheme.secondary;
+      case Player.none:
+        return Colors.transparent;
+    }
+  }
+}
