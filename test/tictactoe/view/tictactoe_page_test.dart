@@ -39,9 +39,10 @@ void main() {
       (tester) async {
         when(() => cubit.state).thenReturn(
           TicTacToeState(
-            board: TicTacToeBoard(
-              dimension: 2,
-            ),
+            board: TicTacToeBoard(dimension: 2),
+            xPlayer: LocalPlayerStrategy(),
+            oPlayer: LocalPlayerStrategy(),
+            status: GameStatus.ongoing,
           ),
         );
         await pumpApp(
@@ -62,6 +63,9 @@ void main() {
             board: TicTacToeBoard(
               dimension: 2,
             ),
+            xPlayer: LocalPlayerStrategy(),
+            oPlayer: LocalPlayerStrategy(),
+            status: GameStatus.ongoing,
           ),
         );
         await pumpApp(

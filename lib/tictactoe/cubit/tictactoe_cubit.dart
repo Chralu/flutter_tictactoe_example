@@ -1,17 +1,57 @@
+import 'dart:async';
+
 import 'package:bloc/bloc.dart';
 import 'package:tictactoe/tictactoe/cubit/tictactoe_state.dart';
+import 'package:tictactoe/tictactoe/domain/models/tictactoe_board.dart';
+import 'package:tictactoe/tictactoe/domain/player_strategy.dart';
 
 class TicTacToeCubit extends Cubit<TicTacToeState> {
-  TicTacToeCubit({required int dimension})
-    : super(TicTacToeState(board: TicTacToeBoard(dimension: dimension)));
+  TicTacToeCubit({
+    required PlayerStrategy xPlayer,
+    required PlayerStrategy oPlayer,
+    required int dimension,
+  }) : super(
+         TicTacToeState(
+           board: TicTacToeBoard(dimension: dimension),
+           xPlayer: xPlayer,
+           oPlayer: oPlayer,
+         ),
+       );
 
-  void makeMove(int index) {
-    // Don't allow moves if game is over or cell is already occupied
-    if (state.status != GameStatus.ongoing ||
-        state.board.cells[index] != Player.none) {
-      return;
+  @override
+  void onChange(Change<TicTacToeState> change) {
+    super.onChange(change);
+
+    final justStarts =
+        change.currentState.status != GameStatus.ongoing &&
+        change.nextState.status == GameStatus.ongoing;
+    final switchesPlayer =
+        change.nextState.status == GameStatus.ongoing &&
+        change.currentState.currentPlayer != change.nextState.currentPlayer;
+    if (justStarts || switchesPlayer) {
+      final playerStrategy = change.nextState.currentPlayerStrategy;
+      if (playerStrategy == null) return;
+      unawaited(
+        _getPlayerMove(change.nextState.currentPlayer, playerStrategy),
+      );
     }
+  }
 
+  Future<void> _getPlayerMove(
+    Player player,
+    PlayerStrategy playerStrategy,
+  ) async {
+    int? move;
+    do {
+      move = await playerStrategy.getNextMove(
+        board: state.board,
+      );
+    } while (!state.board.isMoveValid(player, move));
+
+    _makeMove(move);
+  }
+
+  void _makeMove(int index) {
     // Create new board with the move
     final newBoard = state.board.copyWithMove(state.currentPlayer, index);
 
@@ -34,8 +74,21 @@ class TicTacToeCubit extends Cubit<TicTacToeState> {
     );
   }
 
+  void startGame() {
+    if (state.status != GameStatus.pause) return;
+
+    emit(state.copyWith(status: GameStatus.ongoing));
+  }
+
   void resetGame() {
-    emit(TicTacToeState(board: state.board.copyWithReset()));
+    emit(
+      TicTacToeState(
+        xPlayer: state.xPlayer,
+        oPlayer: state.oPlayer,
+        board: state.board.emptyCopy(),
+        status: GameStatus.ongoing,
+      ),
+    );
   }
 
   GameStatus _checkGameStatus(TicTacToeBoard board, int lastMoveCellIndex) {

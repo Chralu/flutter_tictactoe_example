@@ -11,7 +11,11 @@ class TicTacToePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => TicTacToeCubit(dimension: 3),
+      create: (_) => TicTacToeCubit(
+        dimension: 3,
+        xPlayer: LocalPlayerStrategy(),
+        oPlayer: RandomBotStrategy(),
+      )..startGame(),
       child: const TicTacToeView(),
     );
   }
@@ -55,6 +59,10 @@ class GameStatusDisplay extends StatelessWidget {
     final (statusText, textColor) = switch (gameStatus) {
       GameStatus.ongoing => (
         'Current player: ${currentPlayer == Player.x ? 'X' : 'O'}',
+        Theme.of(context).textTheme.headlineSmall?.color ?? Colors.black,
+      ),
+      GameStatus.pause => (
+        'Game paused',
         Theme.of(context).textTheme.headlineSmall?.color ?? Colors.black,
       ),
 

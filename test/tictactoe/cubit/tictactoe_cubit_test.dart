@@ -1,19 +1,35 @@
 // To provide explicit tests with fully described states.
 // ignore_for_file: avoid_redundant_argument_values
 
+import 'package:bloc/bloc.dart';
 import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
 
+extension CubitX<T> on Cubit<T> {
+  Future<void> waitUpdate() async {
+    await stream.first;
+  }
+}
+
 void main() {
+  final defaultXPlayer = LocalPlayerStrategy();
+  final defaultOPlayer = LocalPlayerStrategy();
+
   group('TicTacToeCubit', () {
     test('Initial state is empty board', () {
       expect(
-        TicTacToeCubit(dimension: 2).state,
+        TicTacToeCubit(
+          dimension: 2,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
+        ).state,
         equals(
           TicTacToeState(
+            xPlayer: defaultXPlayer,
+            oPlayer: defaultOPlayer,
             currentPlayer: Player.x,
-            status: GameStatus.ongoing,
+            status: GameStatus.pause,
             movesCount: 0,
             board: TicTacToeBoard(
               dimension: 2,
@@ -31,15 +47,21 @@ void main() {
 
     blocTest(
       'Reset sets initial state',
-      build: () => TicTacToeCubit(dimension: 2),
-      act: (cubit) {
-        cubit
-          ..makeMove(3)
-          ..resetGame();
+      build: () => TicTacToeCubit(
+        dimension: 2,
+        xPlayer: defaultXPlayer,
+        oPlayer: defaultOPlayer,
+      )..startGame(),
+      act: (cubit) async {
+        defaultXPlayer.onCellSelected(3);
+        await cubit.waitUpdate();
+        cubit.resetGame();
       },
       expect: () => [
         TicTacToeState(
           currentPlayer: Player.o,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 1,
           board: TicTacToeBoard(
@@ -54,6 +76,8 @@ void main() {
         ),
         TicTacToeState(
           currentPlayer: Player.x,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 0,
           board: TicTacToeBoard(
@@ -71,16 +95,25 @@ void main() {
 
     blocTest(
       'Detects column victory',
-      build: () => TicTacToeCubit(dimension: 2),
-      act: (cubit) {
-        cubit
-          ..makeMove(0)
-          ..makeMove(1)
-          ..makeMove(2);
+      build: () => TicTacToeCubit(
+        dimension: 2,
+        xPlayer: defaultXPlayer,
+        oPlayer: defaultOPlayer,
+      )..startGame(),
+      act: (cubit) async {
+        defaultXPlayer.onCellSelected(0);
+        await cubit.waitUpdate();
+
+        defaultOPlayer.onCellSelected(1);
+        await cubit.waitUpdate();
+
+        defaultXPlayer.onCellSelected(2);
       },
       expect: () => [
         TicTacToeState(
           currentPlayer: Player.o,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 1,
           board: TicTacToeBoard(
@@ -95,6 +128,8 @@ void main() {
         ),
         TicTacToeState(
           currentPlayer: Player.x,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 2,
           board: TicTacToeBoard(
@@ -109,6 +144,8 @@ void main() {
         ),
         TicTacToeState(
           currentPlayer: Player.x,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.xWins,
           movesCount: 3,
           board: TicTacToeBoard(
@@ -126,16 +163,25 @@ void main() {
 
     blocTest(
       'Detects row victory',
-      build: () => TicTacToeCubit(dimension: 2),
-      act: (cubit) {
-        cubit
-          ..makeMove(0)
-          ..makeMove(2)
-          ..makeMove(1);
+      build: () => TicTacToeCubit(
+        dimension: 2,
+        xPlayer: defaultXPlayer,
+        oPlayer: defaultOPlayer,
+      )..startGame(),
+      act: (cubit) async {
+        defaultXPlayer.onCellSelected(0);
+        await cubit.waitUpdate();
+
+        defaultOPlayer.onCellSelected(2);
+        await cubit.waitUpdate();
+
+        defaultXPlayer.onCellSelected(1);
       },
       expect: () => [
         TicTacToeState(
           currentPlayer: Player.o,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 1,
           board: TicTacToeBoard(
@@ -150,6 +196,8 @@ void main() {
         ),
         TicTacToeState(
           currentPlayer: Player.x,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 2,
           board: TicTacToeBoard(
@@ -164,6 +212,8 @@ void main() {
         ),
         TicTacToeState(
           currentPlayer: Player.x,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.xWins,
           movesCount: 3,
           board: TicTacToeBoard(
@@ -181,16 +231,25 @@ void main() {
 
     blocTest(
       'Detects diagonal1 victory',
-      build: () => TicTacToeCubit(dimension: 2),
-      act: (cubit) {
-        cubit
-          ..makeMove(0)
-          ..makeMove(2)
-          ..makeMove(3);
+      build: () => TicTacToeCubit(
+        dimension: 2,
+        xPlayer: defaultXPlayer,
+        oPlayer: defaultOPlayer,
+      )..startGame(),
+      act: (cubit) async {
+        defaultXPlayer.onCellSelected(0);
+        await cubit.waitUpdate();
+
+        defaultOPlayer.onCellSelected(2);
+        await cubit.waitUpdate();
+
+        defaultXPlayer.onCellSelected(3);
       },
       expect: () => [
         TicTacToeState(
           currentPlayer: Player.o,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 1,
           board: TicTacToeBoard(
@@ -205,6 +264,8 @@ void main() {
         ),
         TicTacToeState(
           currentPlayer: Player.x,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 2,
           board: TicTacToeBoard(
@@ -219,6 +280,8 @@ void main() {
         ),
         TicTacToeState(
           currentPlayer: Player.x,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.xWins,
           movesCount: 3,
           board: TicTacToeBoard(
@@ -236,16 +299,25 @@ void main() {
 
     blocTest(
       'Detects diagonal2 victory',
-      build: () => TicTacToeCubit(dimension: 2),
-      act: (cubit) {
-        cubit
-          ..makeMove(1)
-          ..makeMove(0)
-          ..makeMove(2);
+      build: () => TicTacToeCubit(
+        dimension: 2,
+        xPlayer: defaultXPlayer,
+        oPlayer: defaultOPlayer,
+      )..startGame(),
+      act: (cubit) async {
+        defaultXPlayer.onCellSelected(1);
+        await cubit.waitUpdate();
+
+        defaultOPlayer.onCellSelected(0);
+        await cubit.waitUpdate();
+
+        defaultXPlayer.onCellSelected(2);
       },
       expect: () => [
         TicTacToeState(
           currentPlayer: Player.o,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 1,
           board: TicTacToeBoard(
@@ -260,6 +332,8 @@ void main() {
         ),
         TicTacToeState(
           currentPlayer: Player.x,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.ongoing,
           movesCount: 2,
           board: TicTacToeBoard(
@@ -274,6 +348,8 @@ void main() {
         ),
         TicTacToeState(
           currentPlayer: Player.x,
+          xPlayer: defaultXPlayer,
+          oPlayer: defaultOPlayer,
           status: GameStatus.xWins,
           movesCount: 3,
           board: TicTacToeBoard(
