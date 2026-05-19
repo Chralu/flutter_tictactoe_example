@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tictactoe/theme/theme.dart';
 import 'package:tictactoe/tictactoe/cubit/tictactoe_cubit.dart';
 import 'package:tictactoe/tictactoe/cubit/tictactoe_state.dart';
 
@@ -12,6 +13,9 @@ class TicTacToeBoardView extends StatelessWidget {
       (bloc) => bloc.state.board,
     );
 
+    final themeExtension = Theme.of(
+      context,
+    ).extension<TicTacToeThemeExtension>()!;
     return Container(
       constraints: const BoxConstraints(
         maxWidth: 300,
@@ -30,18 +34,20 @@ class TicTacToeBoardView extends StatelessWidget {
             child: Container(
               margin: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surface,
+                color: themeExtension.boardCellBackground,
                 border: Border.all(
-                  color: Theme.of(context).colorScheme.onSurface,
-                  width: 1.5,
+                  color: themeExtension.boardCellBorder,
+                  width: themeExtension.cellBorderWidth,
                 ),
-                borderRadius: BorderRadius.circular(8),
+                borderRadius: BorderRadius.circular(
+                  themeExtension.cellBorderRadius,
+                ),
               ),
               child: Center(
                 child: Text(
                   _getCellSymbol(board.cells[index]),
                   style: TextStyle(
-                    fontSize: 48,
+                    fontSize: themeExtension.symbolSize,
                     fontWeight: FontWeight.bold,
                     color: _getCellColor(context, board.cells[index]),
                   ),
@@ -66,11 +72,12 @@ class TicTacToeBoardView extends StatelessWidget {
   }
 
   Color _getCellColor(BuildContext context, Player player) {
+    final theme = context.boardTheme;
     switch (player) {
       case Player.x:
-        return Theme.of(context).colorScheme.primary;
+        return theme.xColor;
       case Player.o:
-        return Theme.of(context).colorScheme.secondary;
+        return theme.oColor;
       case Player.none:
         return Colors.transparent;
     }

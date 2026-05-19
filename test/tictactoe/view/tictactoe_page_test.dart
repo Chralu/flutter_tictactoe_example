@@ -1,7 +1,10 @@
 import 'package:bloc_test/bloc_test.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:tictactoe/theme/cubit/theme_cubit.dart';
+import 'package:tictactoe/theme/view/tictactoe_theme.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
 
 import '../../helpers/helpers.dart';
@@ -18,6 +21,19 @@ void main() {
       },
     );
 
+    Future<void> pumpApp(WidgetTester tester, Widget child) => tester.pumpApp(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => cubit),
+          BlocProvider(create: (_) => ThemeCubit()),
+        ],
+        child: Theme(
+          data: TicTacToeThemeData.get(TicTacToeTheme.light),
+          child: const TicTacToeView(),
+        ),
+      ),
+    );
+
     testWidgets(
       'Shows current player',
       (tester) async {
@@ -28,8 +44,9 @@ void main() {
             ),
           ),
         );
-        await tester.pumpApp(
-          BlocProvider(create: (_) => cubit, child: const TicTacToeView()),
+        await pumpApp(
+          tester,
+          const TicTacToeView(),
         );
 
         expect(find.text('Current player: X'), findsOneWidget);
@@ -47,8 +64,9 @@ void main() {
             ),
           ),
         );
-        await tester.pumpApp(
-          BlocProvider(create: (_) => cubit, child: const TicTacToeView()),
+        await pumpApp(
+          tester,
+          const TicTacToeView(),
         );
 
         expect(find.text('Current player: O'), findsOneWidget);
