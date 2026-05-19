@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tictactoe/l10n/l10n.dart';
 import 'package:tictactoe/theme/theme.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
 import 'package:tictactoe/tictactoe/widgets/reset_button.dart';
@@ -56,26 +57,27 @@ class GameStatusDisplay extends StatelessWidget {
     final currentPlayer = context.select<TicTacToeCubit, Player>(
       (cubit) => cubit.state.currentPlayer,
     );
+    final playerSymbol = currentPlayer == Player.x ? 'X' : 'O';
     final (statusText, textColor) = switch (gameStatus) {
       GameStatus.ongoing => (
-        'Current player: ${currentPlayer == Player.x ? 'X' : 'O'}',
+        AppLocalizations.of(context).currentPlayerTurn(playerSymbol),
         Theme.of(context).textTheme.headlineSmall?.color ?? Colors.black,
       ),
       GameStatus.pause => (
-        'Game paused',
+        AppLocalizations.of(context).gamePaused,
         Theme.of(context).textTheme.headlineSmall?.color ?? Colors.black,
       ),
 
       GameStatus.xWins => (
-        'Player X wins!',
+        AppLocalizations.of(context).playerXWins,
         themeExtension.winStatusColor,
       ),
       GameStatus.oWins => (
-        'Player O wins!',
+        AppLocalizations.of(context).playerOWins,
         themeExtension.winStatusColor,
       ),
       GameStatus.draw => (
-        'Game ended in a draw!',
+        AppLocalizations.of(context).gameEndedDraw,
         themeExtension.drawStatusColor,
       ),
     };

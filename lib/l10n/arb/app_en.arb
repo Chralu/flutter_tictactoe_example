@@ -1,7 +1,30 @@
 {
     "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
+    "currentPlayerTurn": "Current player: {playerSymbol}",
+    "@currentPlayerTurn": {
+        "description": "Shows which player's turn it is",
+        "placeholders": {
+            "playerSymbol": {}
+        }
+    },
+    "gamePaused": "Game paused",
+    "@gamePaused": {
+        "description": "Shown when the game is paused"
+    },
+    "playerXWins": "Player X wins!",
+    "@playerXWins": {
+        "description": "Shown when Player X wins the game"
+    },
+    "playerOWins": "Player O wins!",
+    "@playerOWins": {
+        "description": "Shown when Player O wins the game"
+    },
+    "gameEndedDraw": "Game ended in a draw!",
+    "@gameEndedDraw": {
+        "description": "Shown when the game ends in a draw"
+    },
+    "resetGameButton": "Reset Game",
+    "@resetGameButton": {
+        "description": "Label for the reset game button"
     }
 }
