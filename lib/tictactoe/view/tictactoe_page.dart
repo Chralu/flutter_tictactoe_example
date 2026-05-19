@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tictactoe/theme/theme.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
 import 'package:tictactoe/tictactoe/widgets/reset_button.dart';
 import 'package:tictactoe/tictactoe/widgets/tictactoe_board_view.dart';
@@ -20,23 +21,23 @@ class TicTacToeView extends StatelessWidget {
   const TicTacToeView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Tic-Tac-Toe')),
-      body: const Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            GameStatusDisplay(),
-            SizedBox(height: 30),
-            TicTacToeBoardView(),
-            SizedBox(height: 30),
-            ResetButton(),
-          ],
-        ),
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      actions: const [ThemeSelector()],
+    ),
+    body: const Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          GameStatusDisplay(),
+          SizedBox(height: 30),
+          TicTacToeBoardView(),
+          SizedBox(height: 20),
+          ResetButton(),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }
 
 class GameStatusDisplay extends StatelessWidget {
@@ -44,30 +45,39 @@ class GameStatusDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<TicTacToeCubit, TicTacToeState>(
-      builder: (context, state) {
-        final (statusText, textColor) = switch (state.status) {
-          GameStatus.ongoing => (
-            'Current player: ${state.currentPlayer == Player.x ? 'X' : 'O'}',
-            Theme.of(context).textTheme.headlineSmall?.color ?? Colors.black,
-          ),
+    final themeExtension = context.boardTheme;
+    final gameStatus = context.select<TicTacToeCubit, GameStatus>(
+      (cubit) => cubit.state.status,
+    );
+    final currentPlayer = context.select<TicTacToeCubit, Player>(
+      (cubit) => cubit.state.currentPlayer,
+    );
+    final (statusText, textColor) = switch (gameStatus) {
+      GameStatus.ongoing => (
+        'Current player: ${currentPlayer == Player.x ? 'X' : 'O'}',
+        Theme.of(context).textTheme.headlineSmall?.color ?? Colors.black,
+      ),
 
-          GameStatus.xWins => (
-            'Player X wins!',
-            Colors.green,
-          ),
-          GameStatus.oWins => ('Player O wins!', Colors.green),
-          GameStatus.draw => ('Game ended in a draw!', Colors.orange),
-        };
+      GameStatus.xWins => (
+        'Player X wins!',
+        themeExtension.winStatusColor,
+      ),
+      GameStatus.oWins => (
+        'Player O wins!',
+        themeExtension.winStatusColor,
+      ),
+      GameStatus.draw => (
+        'Game ended in a draw!',
+        themeExtension.drawStatusColor,
+      ),
+    };
 
-        return Text(
-          statusText,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            color: textColor,
-            fontWeight: FontWeight.bold,
-          ),
-        );
-      },
+    return Text(
+      statusText,
+      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+        color: textColor,
+        fontWeight: FontWeight.bold,
+      ),
     );
   }
 }
