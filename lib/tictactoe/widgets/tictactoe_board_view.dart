@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tictactoe/theme/theme.dart';
 import 'package:tictactoe/tictactoe/cubit/tictactoe_cubit.dart';
 import 'package:tictactoe/tictactoe/cubit/tictactoe_state.dart';
+import 'package:tictactoe/tictactoe/domain/domain.dart';
 
 class TicTacToeBoardView extends StatelessWidget {
   const TicTacToeBoardView({super.key});
@@ -16,6 +17,13 @@ class TicTacToeBoardView extends StatelessWidget {
     final themeExtension = Theme.of(
       context,
     ).extension<TicTacToeThemeExtension>()!;
+
+    final currentPlayerStrategy = context
+        .select<TicTacToeCubit, PlayerStrategy?>(
+          (value) => value.state.currentPlayerStrategy,
+        );
+    final isLocalPlayer = currentPlayerStrategy is LocalPlayerStrategy;
+
     return Container(
       constraints: const BoxConstraints(
         maxWidth: 300,
@@ -30,7 +38,9 @@ class TicTacToeBoardView extends StatelessWidget {
         itemCount: board.cellsCount,
         itemBuilder: (context, index) {
           return GestureDetector(
-            onTap: () => context.read<TicTacToeCubit>().makeMove(index),
+            onTap: isLocalPlayer
+                ? () => currentPlayerStrategy.onCellSelected(index)
+                : null,
             child: Container(
               margin: const EdgeInsets.all(4),
               decoration: BoxDecoration(
