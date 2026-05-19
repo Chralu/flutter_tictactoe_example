@@ -1,7 +1,9 @@
 {
     "@@locale": "fr",
-    "counterAppBarTitle": "Contador",
-    "@counterAppBarTitle": {
-        "description": "Texto mostrado en la AppBar de la página del contador"
-    }
+    "currentPlayerTurn": "Joueur actuel : {playerSymbol}",
+    "gamePaused": "Jeu en pause",
+    "playerXWins": "Le joueur X gagne !",
+    "playerOWins": "Le joueur O gagne !",
+    "gameEndedDraw": "Partie terminée par un match nul !",
+    "resetGameButton": "Réinitialiser la partie"
 }
