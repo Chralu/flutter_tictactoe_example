@@ -1,9 +1,8 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
+import 'package:tictactoe/tictactoe/domain/models/player.dart';
 import 'package:tictactoe/tictactoe/domain/models/tictactoe_board.dart';
 import 'package:tictactoe/tictactoe/domain/player_strategy.dart';
-
-enum Player { x, o, none }
 
 enum GameStatus { pause, ongoing, xWins, oWins, draw }
 
@@ -44,9 +43,8 @@ class TicTacToeState extends Equatable {
   @override
   List<Object?> get props => [board, currentPlayer, status, movesCount];
 
-  PlayerStrategy? get currentPlayerStrategy => switch (currentPlayer) {
+  PlayerStrategy get currentPlayerStrategy => switch (currentPlayer) {
     Player.x => xPlayer,
     Player.o => oPlayer,
-    Player.none => null,
   };
 }

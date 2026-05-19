@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:tictactoe/tictactoe/cubit/tictactoe_state.dart';
+import 'package:tictactoe/tictactoe/domain/models/player.dart';
 import 'package:tictactoe/tictactoe/domain/models/tictactoe_board.dart';
 import 'package:tictactoe/tictactoe/domain/player_strategy.dart';
 
@@ -30,7 +31,6 @@ class TicTacToeCubit extends Cubit<TicTacToeState> {
         change.currentState.currentPlayer != change.nextState.currentPlayer;
     if (justStarts || switchesPlayer) {
       final playerStrategy = change.nextState.currentPlayerStrategy;
-      if (playerStrategy == null) return;
       unawaited(
         _getPlayerMove(change.nextState.currentPlayer, playerStrategy),
       );
@@ -92,7 +92,7 @@ class TicTacToeCubit extends Cubit<TicTacToeState> {
   }
 
   GameStatus _checkGameStatus(TicTacToeBoard board, int lastMoveCellIndex) {
-    bool checkLine(Player player, Iterable<Player> line) =>
+    bool checkLine(Player player, Iterable<Player?> line) =>
         line.every((tilePlayer) => tilePlayer == player);
     GameStatus playerWins(Player player) =>
         player == Player.x ? GameStatus.xWins : GameStatus.oWins;
