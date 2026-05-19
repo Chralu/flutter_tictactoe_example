@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tictactoe/tictactoe/cubit/tictactoe_state.dart';
 import 'package:tictactoe/tictactoe/domain/domain.dart';
 
 void main() {
@@ -31,7 +30,7 @@ void main() {
         expect(move, isA<int>());
         expect(move, greaterThanOrEqualTo(0));
         expect(move, lessThan(9));
-        expect(board.cells[move], Player.none);
+        expect(board.cells[move], null);
       });
 
       test('should throw exception when no empty cells', () async {

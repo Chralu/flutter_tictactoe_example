@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tictactoe/theme/theme.dart';
 import 'package:tictactoe/tictactoe/cubit/tictactoe_cubit.dart';
-import 'package:tictactoe/tictactoe/cubit/tictactoe_state.dart';
 import 'package:tictactoe/tictactoe/domain/domain.dart';
 
 class TicTacToeBoardView extends StatelessWidget {
@@ -70,26 +69,18 @@ class TicTacToeBoardView extends StatelessWidget {
     );
   }
 
-  String _getCellSymbol(Player player) {
-    switch (player) {
-      case Player.x:
-        return 'X';
-      case Player.o:
-        return 'O';
-      case Player.none:
-        return '';
-    }
-  }
+  String _getCellSymbol(Player? player) => switch (player) {
+    Player.x => 'X',
+    Player.o => 'O',
+    _ => '',
+  };
 
-  Color _getCellColor(BuildContext context, Player player) {
+  Color _getCellColor(BuildContext context, Player? player) {
     final theme = context.boardTheme;
-    switch (player) {
-      case Player.x:
-        return theme.xColor;
-      case Player.o:
-        return theme.oColor;
-      case Player.none:
-        return Colors.transparent;
-    }
+    return switch (player) {
+      Player.x => theme.xColor,
+      Player.o => theme.oColor,
+      _ => Colors.transparent,
+    };
   }
 }
