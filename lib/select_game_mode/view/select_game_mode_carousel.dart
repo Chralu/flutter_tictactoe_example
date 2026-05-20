@@ -1,9 +1,12 @@
+// import 'package:bloc/bloc.dart';
+
 import 'package:flutter/material.dart';
+import 'package:tictactoe/core/router.dart';
 import 'package:tictactoe/core/widgets/bounce_on_touch.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
 
 void _goLocalPlayers(BuildContext context) => Navigator.of(context).push(
-  MaterialPageRoute<void>(
+  TicTacToeRouteBuilders.circleClip<void>(
     builder: (context) => const TicTacToePage(
       gameMode: TicTacToeGameMode.local,
     ),
@@ -11,7 +14,7 @@ void _goLocalPlayers(BuildContext context) => Navigator.of(context).push(
 );
 
 void _goBotEasy(BuildContext context) => Navigator.of(context).push(
-  MaterialPageRoute<void>(
+  TicTacToeRouteBuilders.circleClip<void>(
     builder: (context) => const TicTacToePage(
       gameMode: TicTacToeGameMode.botEasy,
     ),
@@ -19,7 +22,7 @@ void _goBotEasy(BuildContext context) => Navigator.of(context).push(
 );
 
 void _goBotMedium(BuildContext context) => Navigator.of(context).push(
-  MaterialPageRoute<void>(
+  TicTacToeRouteBuilders.circleClip<void>(
     builder: (context) => const TicTacToePage(
       gameMode: TicTacToeGameMode.botMedium,
     ),
@@ -27,7 +30,7 @@ void _goBotMedium(BuildContext context) => Navigator.of(context).push(
 );
 
 void _goBotHard(BuildContext context) => Navigator.of(context).push(
-  MaterialPageRoute<void>(
+  TicTacToeRouteBuilders.circleClip<void>(
     builder: (context) => const TicTacToePage(
       gameMode: TicTacToeGameMode.botHard,
     ),
@@ -35,7 +38,7 @@ void _goBotHard(BuildContext context) => Navigator.of(context).push(
 );
 
 void _goBotExpert(BuildContext context) => Navigator.of(context).push(
-  MaterialPageRoute<void>(
+  TicTacToeRouteBuilders.circleClip<void>(
     builder: (context) => const TicTacToePage(
       gameMode: TicTacToeGameMode.botExpert,
     ),
