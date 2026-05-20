@@ -32,21 +32,26 @@ class TicTacToeCubit extends Cubit<TicTacToeState> {
     if (justStarts || switchesPlayer) {
       final playerStrategy = change.nextState.currentPlayerStrategy;
       unawaited(
-        _getPlayerMove(change.nextState.currentPlayer, playerStrategy),
+        _getPlayerMove(
+          change.nextState.board,
+          change.nextState.currentPlayer,
+          playerStrategy,
+        ),
       );
     }
   }
 
   Future<void> _getPlayerMove(
+    TicTacToeBoard board,
     Player player,
     PlayerStrategy playerStrategy,
   ) async {
     int? move;
     do {
       move = await playerStrategy.getNextMove(
-        board: state.board,
+        board: board,
       );
-    } while (!state.board.isMoveValid(player, move));
+    } while (!board.isMoveValid(player, move));
 
     _makeMove(move);
   }
@@ -100,13 +105,13 @@ class TicTacToeCubit extends Cubit<TicTacToeState> {
     final currentPlayer = state.currentPlayer;
 
     // Check row
-    final row = board.row(lastMoveCellIndex);
+    final row = board.row(board.rowIndex(lastMoveCellIndex));
     if (checkLine(currentPlayer, row)) {
       return playerWins(currentPlayer);
     }
 
     // Check column
-    final col = board.column(lastMoveCellIndex);
+    final col = board.column(board.columnIndex(lastMoveCellIndex));
     if (checkLine(currentPlayer, col)) {
       return playerWins(currentPlayer);
     }

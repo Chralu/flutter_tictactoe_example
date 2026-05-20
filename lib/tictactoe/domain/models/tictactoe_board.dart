@@ -20,23 +20,33 @@ class TicTacToeBoard extends Equatable {
   /// Returns a new empty board of same [dimension].
   TicTacToeBoard emptyCopy() => TicTacToeBoard(dimension: dimension);
 
-  /// Returns an [Iterable] crawling the line containing [cellIndex] cell.
-  Iterable<Player?> row(int cellIndex) {
-    final rowIndex = cellIndex ~/ dimension;
-    return cells.getRange(
-      rowIndex * dimension,
-      (rowIndex + 1) * dimension,
-    );
-  }
+  /// Returns an [Iterable] containing empty cells [cellIndex].
+  Iterable<int> emptyCellIndexes() => [
+    for (var cellIndex = 0; cellIndex < cellsCount; cellIndex++)
+      if (cells[cellIndex] == null) cellIndex,
+  ];
 
-  /// Returns an [Iterable] crawling the column containing [cellIndex] cell.
-  Iterable<Player?> column(int cellIndex) {
-    final columnIndex = cellIndex % dimension;
-    return [
-      for (var rowIndex = 0; rowIndex < dimension; rowIndex++)
-        cells[columnIndex + rowIndex * dimension],
-    ];
-  }
+  /// Returns the row index containing the cell [cellIndex].
+  int rowIndex(int cellIndex) => cellIndex ~/ dimension;
+
+  /// Returns an [Iterable] crawling the row [rowIndex].
+  Iterable<Player?> row(int rowIndex) => [
+    for (
+      var cellIndex = rowIndex * dimension;
+      cellIndex < (rowIndex + 1) * dimension;
+      cellIndex++
+    )
+      cells[cellIndex],
+  ];
+
+  /// Returns the column index containing the cell [cellIndex].
+  int columnIndex(int cellIndex) => cellIndex % dimension;
+
+  /// Returns an [Iterable] crawling the column [columnIndex].
+  Iterable<Player?> column(int columnIndex) => [
+    for (var rowIndex = 0; rowIndex < dimension; rowIndex++)
+      cells[columnIndex + rowIndex * dimension],
+  ];
 
   /// Returns an [Iterable] crawling the top-left to bottom-right diagonal.
   Iterable<Player?> diagonal1() => [
