@@ -3,16 +3,21 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 
 extension BounceOnTouchX on Widget {
-  Widget bounceOnTouch() => BounceOnTouch(child: this);
+  Widget bounceOnTouch() => BounceOnTouch(
+    debounce: const Duration(milliseconds: 50),
+    child: this,
+  );
 }
 
 class BounceOnTouch extends StatefulWidget {
   const BounceOnTouch({
+    required this.debounce,
     required this.child,
     super.key,
   });
 
   final Widget child;
+  final Duration debounce;
 
   @override
   State<BounceOnTouch> createState() => _BounceOnTouchState();
@@ -41,24 +46,28 @@ class _BounceOnTouchState extends State<BounceOnTouch>
     super.dispose();
   }
 
-  void _onTapDown(_) {
-    unawaited(_controller.forward());
+  bool isAnimating = false;
+  void _animate() {
+    isAnimating = true;
+    unawaited(
+      Future.delayed(widget.debounce, () async {
+        if (!isAnimating) return;
+        await _controller.forward();
+      }),
+    );
   }
 
-  void _onTapUp(_) {
-    unawaited(_controller.reverse());
-  }
-
-  void _onTapCancel() {
+  void _cancelAnimation() {
+    isAnimating = false;
     unawaited(_controller.reverse());
   }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTapDown: _onTapDown,
-      onTapUp: _onTapUp,
-      onTapCancel: _onTapCancel,
+      onTapDown: (_) => _animate(),
+      onTapUp: (_) => _cancelAnimation(),
+      onTapCancel: _cancelAnimation,
       behavior: HitTestBehavior.translucent,
       child: ScaleTransition(
         scale: _scaleAnimation,
