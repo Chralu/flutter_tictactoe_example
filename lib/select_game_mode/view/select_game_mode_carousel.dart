@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:tictactoe/core/widgets/bounce_on_touch.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
 
 void _goLocalPlayers(BuildContext context) => Navigator.of(context).push(
@@ -77,9 +78,13 @@ class _GameModesCarouselState extends State<GameModesCarousel> {
         controller: controller,
         itemSnapping: true,
         flexWeights: const <int>[1, 7, 1],
-        onTap: (value) => GameModeInfo.values[value].onTap(context),
-        children: GameModeInfo.values.map((image) {
-          return GameModeCard(imageInfo: image);
+        // onTap: (value) => ,
+        enableSplash: false,
+        children: GameModeInfo.values.map((gameModeInfo) {
+          return GameModeCard(
+            gameModeInfo: gameModeInfo,
+            onTap: () => gameModeInfo.onTap(context),
+          ).bounceOnTouch();
         }).toList(),
       ),
     );
@@ -87,38 +92,48 @@ class _GameModesCarouselState extends State<GameModesCarousel> {
 }
 
 class GameModeCard extends StatelessWidget {
-  const GameModeCard({required this.imageInfo, super.key});
+  const GameModeCard({
+    required this.gameModeInfo,
+    required this.onTap,
+    super.key,
+  });
 
-  final GameModeInfo imageInfo;
+  final GameModeInfo gameModeInfo;
+  final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Stack(
-    alignment: .bottomStart,
-    children: <Widget>[
-      SizedBox.expand(
-        child: Container(
-          decoration: BoxDecoration(
-            color: imageInfo.color,
-            border: Border.all(color: Colors.grey, width: 8),
-            borderRadius: BorderRadius.circular(30),
+  Widget build(BuildContext context) => Material(
+    color: gameModeInfo.color,
+    shape: RoundedRectangleBorder(
+      side: const BorderSide(color: Colors.grey, width: 8),
+      borderRadius: BorderRadius.circular(30),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Stack(
+        alignment: .bottomStart,
+        children: <Widget>[
+          SizedBox.expand(
+            child: Container(),
           ),
-        ),
+          Padding(
+            padding: const .all(18),
+            child: Text(
+              gameModeInfo.title,
+              overflow: .clip,
+              softWrap: false,
+              style:
+                  Theme.of(
+                    context,
+                  ).textTheme.headlineLarge?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+            ),
+          ),
+        ],
       ),
-      Padding(
-        padding: const .all(18),
-        child: Text(
-          imageInfo.title,
-          overflow: .clip,
-          softWrap: false,
-          style:
-              Theme.of(
-                context,
-              ).textTheme.headlineLarge?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-        ),
-      ),
-    ],
+    ),
   );
 }
