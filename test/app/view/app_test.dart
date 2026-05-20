@@ -3,13 +3,13 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tictactoe/app/app.dart';
-import 'package:tictactoe/tictactoe/view/tictactoe_page.dart';
+import 'package:tictactoe/select_game_mode/select_game_mode.dart';
 
 void main() {
   group('App', () {
-    testWidgets('renders TicTacToe page', (tester) async {
+    testWidgets('renders Game Selection page', (tester) async {
       await tester.pumpWidget(App());
-      expect(find.byType(TicTacToePage), findsOneWidget);
+      expect(find.byType(SelectGameModePage), findsOneWidget);
     });
   });
 }

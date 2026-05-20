@@ -7,7 +7,12 @@ import 'package:tictactoe/tictactoe/widgets/reset_button.dart';
 import 'package:tictactoe/tictactoe/widgets/tictactoe_board_view.dart';
 
 class TicTacToePage extends StatelessWidget {
-  const TicTacToePage({super.key});
+  const TicTacToePage({
+    required this.gameMode,
+    super.key,
+  });
+
+  final TicTacToeGameMode gameMode;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +20,7 @@ class TicTacToePage extends StatelessWidget {
       create: (_) => TicTacToeCubit(
         dimension: 3,
         xPlayer: LocalPlayerStrategy(),
-        oPlayer: RandomBotStrategy(),
+        oPlayer: gameMode.buildSecondPlayerStrategy(),
       )..startGame(),
       child: const TicTacToeView(),
     );
