@@ -26,6 +26,22 @@ void _goBotMedium(BuildContext context) => Navigator.of(context).push(
   ),
 );
 
+void _goBotHard(BuildContext context) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (context) => const TicTacToePage(
+      gameMode: TicTacToeGameMode.botHard,
+    ),
+  ),
+);
+
+void _goBotExpert(BuildContext context) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (context) => const TicTacToePage(
+      gameMode: TicTacToeGameMode.botExpert,
+    ),
+  ),
+);
+
 enum GameModeInfo {
   image0(
     'Local players',
@@ -38,9 +54,19 @@ enum GameModeInfo {
     _goBotEasy,
   ),
   image2(
-    'Bot Medium',
+    'Bot medium',
     Colors.orangeAccent,
     _goBotMedium,
+  ),
+  image3(
+    'Bot hard',
+    Colors.redAccent,
+    _goBotHard,
+  ),
+  image4(
+    'Bot expert',
+    Colors.purpleAccent,
+    _goBotExpert,
   ),
   ;
 

@@ -1,21 +1,27 @@
+import 'package:tictactoe/tictactoe/domain/minimax_bot_strategy.dart';
 import 'package:tictactoe/tictactoe/domain/player_strategy.dart';
+import 'package:tictactoe/tictactoe/domain/models/player.dart';
 
 enum TicTacToeGameMode {
-  local(
-    buildSecondPlayerStrategy: LocalPlayerStrategy.new,
-  ),
-  botEasy(
-    buildSecondPlayerStrategy: RandomBotStrategy.new,
-  ),
-  botMedium(
-    buildSecondPlayerStrategy: RandomBotStrategy.new,
-  ),
-  botHard(
-    buildSecondPlayerStrategy: RandomBotStrategy.new,
-  )
+  local,
+  botEasy,
+  botMedium,
+  botHard,
+  botExpert,
   ;
 
-  const TicTacToeGameMode({required this.buildSecondPlayerStrategy});
-
-  final PlayerStrategy Function() buildSecondPlayerStrategy;
+  PlayerStrategy Function() get buildSecondPlayerStrategy {
+    switch (this) {
+      case TicTacToeGameMode.local:
+        return LocalPlayerStrategy.new;
+      case TicTacToeGameMode.botEasy:
+        return () => MinimaxBotStrategy.easy(Player.o);
+      case TicTacToeGameMode.botMedium:
+        return () => MinimaxBotStrategy.medium(Player.o);
+      case TicTacToeGameMode.botHard:
+        return () => MinimaxBotStrategy.hard(Player.o);
+      case TicTacToeGameMode.botExpert:
+        return () => MinimaxBotStrategy.expert(Player.o);
+    }
+  }
 }

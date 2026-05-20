@@ -35,18 +35,15 @@ class RandomBotStrategy implements PlayerStrategy {
     required TicTacToeBoard board,
   }) async {
     // Find all empty cells
-    final emptyCells = <int>[];
-    for (var cellIndex = 0; cellIndex < board.cellsCount; cellIndex++) {
-      if (board.cells[cellIndex] == null) {
-        emptyCells.add(cellIndex);
-      }
-    }
+    final emptyCellsIndexes = board.emptyCellIndexes();
 
-    if (emptyCells.isEmpty) {
+    if (emptyCellsIndexes.isEmpty) {
       throw Exception('No empty cells available. Game should be over.');
     }
 
     // Return a random empty cell
-    return emptyCells[Random().nextInt(emptyCells.length)];
+    return emptyCellsIndexes
+        .skip(Random().nextInt(emptyCellsIndexes.length))
+        .first;
   }
 }
