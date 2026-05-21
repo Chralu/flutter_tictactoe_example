@@ -1,3 +1,5 @@
+// I like my TicTacToeCubit class name AND my tictactoe_cubit file name.
+// ignore_for_file: prefer_file_naming_conventions
 import 'dart:async';
 
 import 'package:bloc/bloc.dart';

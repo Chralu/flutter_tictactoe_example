@@ -20,7 +20,7 @@ class TicTacToeBoard extends Equatable {
   /// Returns a new empty board of same [dimension].
   TicTacToeBoard emptyCopy() => TicTacToeBoard(dimension: dimension);
 
-  /// Returns an [Iterable] containing empty cells [cellIndex].
+  /// Returns an [Iterable] containing empty cells indexes.
   Iterable<int> emptyCellIndexes() => [
     for (var cellIndex = 0; cellIndex < cellsCount; cellIndex++)
       if (cells[cellIndex] == null) cellIndex,
