@@ -365,4 +365,91 @@ void main() {
       ],
     );
   });
+
+  blocTest<TicTacToeCubit, TicTacToeState>(
+    'First player can play after game reset.',
+    build: () => TicTacToeCubit(
+      xPlayer: defaultXPlayer,
+      oPlayer: defaultOPlayer,
+      dimension: 2,
+    )..startGame(),
+    act: (cubit) async {
+      defaultXPlayer.onCellSelected(0);
+      await cubit.waitUpdate();
+
+      defaultOPlayer.onCellSelected(1);
+      await cubit.waitUpdate();
+
+      cubit.resetGame();
+
+      defaultXPlayer.onCellSelected(0);
+      await cubit.waitUpdate();
+    },
+    expect: () => [
+      TicTacToeState(
+        currentPlayer: Player.o,
+        xPlayer: defaultXPlayer,
+        oPlayer: defaultOPlayer,
+        status: GameStatus.ongoing,
+        movesCount: 1,
+        board: TicTacToeBoard(
+          dimension: 2,
+          value: const [
+            Player.x,
+            null,
+            null,
+            null,
+          ],
+        ),
+      ),
+      TicTacToeState(
+        currentPlayer: Player.x,
+        xPlayer: defaultXPlayer,
+        oPlayer: defaultOPlayer,
+        status: GameStatus.ongoing,
+        movesCount: 2,
+        board: TicTacToeBoard(
+          dimension: 2,
+          value: const [
+            Player.x,
+            Player.o,
+            null,
+            null,
+          ],
+        ),
+      ),
+      TicTacToeState(
+        currentPlayer: Player.x,
+        xPlayer: defaultXPlayer,
+        oPlayer: defaultOPlayer,
+        status: GameStatus.ongoing,
+        movesCount: 0,
+        board: TicTacToeBoard(
+          dimension: 2,
+          value: const [
+            null,
+            null,
+            null,
+            null,
+          ],
+        ),
+      ),
+      TicTacToeState(
+        currentPlayer: Player.o,
+        xPlayer: defaultXPlayer,
+        oPlayer: defaultOPlayer,
+        status: GameStatus.ongoing,
+        movesCount: 1,
+        board: TicTacToeBoard(
+          dimension: 2,
+          value: const [
+            Player.x,
+            null,
+            null,
+            null,
+          ],
+        ),
+      ),
+    ],
+  );
 }

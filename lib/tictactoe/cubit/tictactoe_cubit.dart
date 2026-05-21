@@ -24,8 +24,9 @@ class TicTacToeCubit extends Cubit<TicTacToeState> {
     super.onChange(change);
 
     final justStarts =
-        change.currentState.status != GameStatus.ongoing &&
-        change.nextState.status == GameStatus.ongoing;
+        change.nextState.status == GameStatus.ongoing &&
+        change.nextState.board.emptyCellCount ==
+            change.nextState.board.cellsCount;
     final switchesPlayer =
         change.nextState.status == GameStatus.ongoing &&
         change.currentState.currentPlayer != change.nextState.currentPlayer;
