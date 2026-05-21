@@ -1,6 +1,6 @@
 import 'package:tictactoe/tictactoe/domain/minimax_bot_strategy.dart';
-import 'package:tictactoe/tictactoe/domain/player_strategy.dart';
 import 'package:tictactoe/tictactoe/domain/models/player.dart';
+import 'package:tictactoe/tictactoe/domain/player_strategy.dart';
 
 enum TicTacToeGameMode {
   local,
