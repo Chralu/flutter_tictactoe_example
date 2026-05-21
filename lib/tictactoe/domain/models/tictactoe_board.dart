@@ -26,6 +26,9 @@ class TicTacToeBoard extends Equatable {
       if (cells[cellIndex] == null) cellIndex,
   ];
 
+  int get emptyCellCount =>
+      cells.fold(0, (acc, cell) => cell == null ? acc + 1 : acc);
+
   /// Returns the row index containing the cell [cellIndex].
   int rowIndex(int cellIndex) => cellIndex ~/ dimension;
 
