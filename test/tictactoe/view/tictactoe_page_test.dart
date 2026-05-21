@@ -35,7 +35,7 @@ void main() {
     );
 
     testWidgets(
-      'Shows current player',
+      'Shows current X player',
       (tester) async {
         when(() => cubit.state).thenReturn(
           TicTacToeState(
@@ -50,12 +50,14 @@ void main() {
           const TicTacToeView(),
         );
 
+        await tester.pumpAndSettle();
+
         expect(find.text('Current player: X'), findsOneWidget);
       },
     );
 
     testWidgets(
-      'Shows current player',
+      'Shows current O player',
       (tester) async {
         when(() => cubit.state).thenReturn(
           TicTacToeState(
@@ -72,6 +74,8 @@ void main() {
           tester,
           const TicTacToeView(),
         );
+
+        await tester.pumpAndSettle();
 
         expect(find.text('Current player: O'), findsOneWidget);
       },
