@@ -12,6 +12,7 @@ dependencies:
   equatable: ^2.0.8
   flutter:
     sdk: flutter
+  flutter_animate: ^4.5.2
   flutter_bloc: ^9.1.1
   flutter_localizations:
     sdk: flutter

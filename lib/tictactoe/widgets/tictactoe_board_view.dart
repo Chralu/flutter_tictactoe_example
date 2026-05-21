@@ -13,10 +13,6 @@ class TicTacToeBoardView extends StatelessWidget {
       (bloc) => bloc.state.board,
     );
 
-    final themeExtension = Theme.of(
-      context,
-    ).extension<TicTacToeThemeExtension>()!;
-
     final currentPlayerStrategy = context
         .select<TicTacToeCubit, PlayerStrategy?>(
           (value) => value.state.currentPlayerStrategy,
@@ -35,36 +31,54 @@ class TicTacToeBoardView extends StatelessWidget {
           crossAxisCount: board.dimension,
         ),
         itemCount: board.cellsCount,
-        itemBuilder: (context, index) {
-          return GestureDetector(
-            onTap: isLocalPlayer
-                ? () => currentPlayerStrategy.onCellSelected(index)
-                : null,
-            child: Container(
-              margin: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: themeExtension.boardCellBackground,
-                border: Border.all(
-                  color: themeExtension.boardCellBorder,
-                  width: themeExtension.cellBorderWidth,
-                ),
-                borderRadius: BorderRadius.circular(
-                  themeExtension.cellBorderRadius,
-                ),
-              ),
-              child: Center(
-                child: Text(
-                  _getCellSymbol(board.cells[index]),
-                  style: TextStyle(
-                    fontSize: themeExtension.symbolSize,
-                    fontWeight: FontWeight.bold,
-                    color: _getCellColor(context, board.cells[index]),
-                  ),
-                ),
-              ),
+        itemBuilder: (context, index) => TicTacToeBoardCellView(
+          key: ValueKey(index),
+          value: board.cells[index],
+          onTap: isLocalPlayer
+              ? () => currentPlayerStrategy.onCellSelected(index)
+              : null,
+        ),
+      ),
+    );
+  }
+}
+
+class TicTacToeBoardCellView extends StatelessWidget {
+  const TicTacToeBoardCellView({
+    required this.value,
+    required this.onTap,
+    super.key,
+  });
+
+  final VoidCallback? onTap;
+  final Player? value;
+
+  @override
+  Widget build(BuildContext context) {
+    final themeExtension = context.boardTheme;
+
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        margin: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: _getCellColor(context, value),
+          borderRadius: BorderRadius.circular(
+            themeExtension.cellBorderRadius,
+          ),
+          boxShadow: const [BoxShadow(color: Colors.grey, blurRadius: 1)],
+        ),
+        child: Center(
+          child: Text(
+            _getCellSymbol(value),
+            style: TextStyle(
+              fontSize: themeExtension.symbolSize,
+              fontWeight: FontWeight.bold,
+              color: themeExtension.boardCellBackground,
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }
@@ -80,7 +94,7 @@ class TicTacToeBoardView extends StatelessWidget {
     return switch (player) {
       Player.x => theme.xColor,
       Player.o => theme.oColor,
-      _ => Colors.transparent,
+      _ => theme.boardCellBackground,
     };
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:tictactoe/core/widgets/animations.dart';
 import 'package:tictactoe/l10n/l10n.dart';
 import 'package:tictactoe/theme/theme.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
@@ -35,15 +36,17 @@ class TicTacToeView extends StatelessWidget {
     appBar: AppBar(
       actions: const [ThemeSelector()],
     ),
-    body: const Center(
+    body: Center(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          GameStatusDisplay(),
-          SizedBox(height: 30),
-          TicTacToeBoardView(),
-          SizedBox(height: 20),
-          ResetButton(),
+          const GameStatusDisplay().appear(),
+          const SizedBox(height: 30),
+          const TicTacToeBoardView().appear(
+            delay: const Duration(milliseconds: 300),
+          ),
+          const SizedBox(height: 20),
+          const ResetButton().appear(delay: const Duration(milliseconds: 400)),
         ],
       ),
     ),

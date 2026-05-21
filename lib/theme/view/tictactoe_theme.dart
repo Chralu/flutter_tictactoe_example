@@ -37,7 +37,6 @@ class TicTacToeThemeExtension extends ThemeExtension<TicTacToeThemeExtension>
     with EquatableMixin {
   const TicTacToeThemeExtension({
     required this.boardCellBackground,
-    required this.boardCellBorder,
     required this.xColor,
     required this.oColor,
     required this.winStatusColor,
@@ -47,7 +46,6 @@ class TicTacToeThemeExtension extends ThemeExtension<TicTacToeThemeExtension>
     this.symbolSize = 48.0,
   });
   final Color boardCellBackground;
-  final Color boardCellBorder;
   final Color xColor;
   final Color oColor;
   final Color winStatusColor;
@@ -59,7 +57,6 @@ class TicTacToeThemeExtension extends ThemeExtension<TicTacToeThemeExtension>
   @override
   TicTacToeThemeExtension copyWith({
     Color? boardCellBackground,
-    Color? boardCellBorder,
     Color? xColor,
     Color? oColor,
     Color? winStatusColor,
@@ -69,7 +66,6 @@ class TicTacToeThemeExtension extends ThemeExtension<TicTacToeThemeExtension>
     double? symbolSize,
   }) => TicTacToeThemeExtension(
     boardCellBackground: boardCellBackground ?? this.boardCellBackground,
-    boardCellBorder: boardCellBorder ?? this.boardCellBorder,
     xColor: xColor ?? this.xColor,
     oColor: oColor ?? this.oColor,
     winStatusColor: winStatusColor ?? this.winStatusColor,
@@ -92,9 +88,6 @@ class TicTacToeThemeExtension extends ThemeExtension<TicTacToeThemeExtension>
       boardCellBackground:
           Color.lerp(boardCellBackground, other.boardCellBackground, t) ??
           boardCellBackground,
-      boardCellBorder:
-          Color.lerp(boardCellBorder, other.boardCellBorder, t) ??
-          boardCellBorder,
       xColor: Color.lerp(xColor, other.xColor, t) ?? xColor,
       oColor: Color.lerp(oColor, other.oColor, t) ?? oColor,
       winStatusColor:
@@ -114,8 +107,7 @@ class TicTacToeThemeExtension extends ThemeExtension<TicTacToeThemeExtension>
 
   /// Default light theme
   static const TicTacToeThemeExtension light = TicTacToeThemeExtension(
-    boardCellBackground: Color(0xFFF5F5F5),
-    boardCellBorder: Color(0xFF333333),
+    boardCellBackground: Colors.white,
     xColor: Color(0xFF2196F3),
     oColor: Color(0xFFFF9800),
     winStatusColor: Color(0xFF4CAF50),
@@ -125,7 +117,6 @@ class TicTacToeThemeExtension extends ThemeExtension<TicTacToeThemeExtension>
   /// Default dark theme
   static const TicTacToeThemeExtension dark = TicTacToeThemeExtension(
     boardCellBackground: Color(0xFF333333),
-    boardCellBorder: Color(0xFFF5F5F5),
     xColor: Color(0xFF64B5F6),
     oColor: Color(0xFFFFB74D),
     winStatusColor: Color(0xFF81C784),
@@ -135,7 +126,6 @@ class TicTacToeThemeExtension extends ThemeExtension<TicTacToeThemeExtension>
   @override
   List<Object?> get props => [
     boardCellBackground,
-    boardCellBorder,
     xColor,
     oColor,
     winStatusColor,
