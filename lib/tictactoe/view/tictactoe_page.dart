@@ -9,19 +9,21 @@ import 'package:tictactoe/tictactoe/widgets/tictactoe_board_view.dart';
 
 class TicTacToePage extends StatelessWidget {
   const TicTacToePage({
-    required this.gameMode,
+    required this.xPlayerStrategy,
+    required this.oPlayerStrategy,
     super.key,
   });
 
-  final TicTacToeGameMode gameMode;
+  final PlayerStrategy xPlayerStrategy;
+  final PlayerStrategy oPlayerStrategy;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => TicTacToeCubit(
         dimension: 3,
-        xPlayer: LocalPlayerStrategy(),
-        oPlayer: gameMode.buildSecondPlayerStrategy(),
+        xPlayer: xPlayerStrategy,
+        oPlayer: oPlayerStrategy,
       )..startGame(),
       child: const TicTacToeView(),
     );

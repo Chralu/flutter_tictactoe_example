@@ -5,5 +5,19 @@
     "playerXWins": "Le joueur X gagne !",
     "playerOWins": "Le joueur O gagne !",
     "gameEndedDraw": "Partie terminée par un match nul !",
-    "resetGameButton": "Réinitialiser la partie"
+    "resetGameButton": "Réinitialiser la partie",
+    "networkConnectionFailed": "Échec de la connexion réseau",
+    "gameNotFound": "Partie introuvable",
+    "invalidMove": "Coup invalide",
+    "matchmakingFailed": "Échec de la recherche d'adversaire",
+    "gameSessionEnded": "Session de jeu terminée",
+    "initializingMatchmaking": "Initialisation du matchmaking...",
+    "findOpponent": "Trouver un adversaire",
+    "waitingForOpponent": "Recherche d'un adversaire...",
+    "joinedGlobalRoom": "Rejoint la salle de matchmaking globale",
+    "opponentFound": "Adversaire trouvé !",
+    "connectionLost": "Connexion perdue",
+    "unableToConnect": "Impossible de se connecter au serveur de jeu.",
+    "cancel": "Annuler",
+    "retry": "Réessayer"
 }

@@ -26,5 +26,61 @@
     "resetGameButton": "Reset Game",
     "@resetGameButton": {
         "description": "Label for the reset game button"
+    },
+    "networkConnectionFailed": "Network connection failed",
+    "@networkConnectionFailed": {
+        "description": "Error message for network connection failures"
+    },
+    "gameNotFound": "Game not found",
+    "@gameNotFound": {
+        "description": "Error message when game cannot be found"
+    },
+    "invalidMove": "Invalid move",
+    "@invalidMove": {
+        "description": "Error message for invalid game moves"
+    },
+    "matchmakingFailed": "Matchmaking failed",
+    "@matchmakingFailed": {
+        "description": "Error message for matchmaking failures"
+    },
+    "gameSessionEnded": "Game session ended",
+    "@gameSessionEnded": {
+        "description": "Error message when game session ends unexpectedly"
+    },
+    "initializingMatchmaking": "Initializing matchmaking...",
+    "@initializingMatchmaking": {
+        "description": "Status message while initializing matchmaking"
+    },
+    "findOpponent": "Find Opponent",
+    "@findOpponent": {
+        "description": "Title for matchmaking screen"
+    },
+    "waitingForOpponent": "Waiting for opponent...",
+    "@waitingForOpponent": {
+        "description": "Status message while waiting for opponent"
+    },
+    "joinedGlobalRoom": "Joined global matchmaking room",
+    "@joinedGlobalRoom": {
+        "description": "Confirmation message after joining matchmaking room"
+    },
+    "opponentFound": "Opponent found!",
+    "@opponentFound": {
+        "description": "Message when opponent is found"
+    },
+    "connectionLost": "Connection Lost",
+    "@connectionLost": {
+        "description": "Dialog title for connection loss"
+    },
+    "unableToConnect": "Unable to connect to game server.",
+    "@unableToConnect": {
+        "description": "Connection error message"
+    },
+    "cancel": "Cancel",
+    "@cancel": {
+        "description": "Cancel button label"
+    },
+    "retry": "Retry",
+    "@retry": {
+        "description": "Retry button label"
     }
 }

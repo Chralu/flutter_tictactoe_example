@@ -2,7 +2,7 @@ import 'dart:developer';
 import 'dart:math' as math;
 import 'package:tictactoe/tictactoe/domain/models/player.dart';
 import 'package:tictactoe/tictactoe/domain/models/tictactoe_board.dart';
-import 'package:tictactoe/tictactoe/domain/player_strategy.dart';
+import 'package:tictactoe/tictactoe/domain/strategies/player_strategy.dart';
 
 /// AI strategy that uses the minimax algorithm with configurable difficulty.
 class MinimaxBotStrategy implements PlayerStrategy {

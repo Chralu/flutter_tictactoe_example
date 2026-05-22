@@ -3,70 +3,89 @@
 import 'package:flutter/material.dart';
 import 'package:tictactoe/core/router.dart';
 import 'package:tictactoe/core/widgets/bounce_on_touch.dart';
+import 'package:tictactoe/matchmaking/view/matchmaking_page.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
 
 void _goLocalPlayers(BuildContext context) => Navigator.of(context).push(
   TicTacToeRouteBuilders.circleClip<void>(
-    builder: (context) => const TicTacToePage(
-      gameMode: TicTacToeGameMode.local,
+    builder: (context) => TicTacToePage(
+      xPlayerStrategy: LocalPlayerStrategy(),
+      oPlayerStrategy: LocalPlayerStrategy(),
     ),
+  ),
+);
+
+void _goNetworkPlayers(
+  BuildContext context,
+) => Navigator.of(context).push(
+  TicTacToeRouteBuilders.circleClip<void>(
+    builder: (context) => const MatchmakingPage(),
   ),
 );
 
 void _goBotEasy(BuildContext context) => Navigator.of(context).push(
   TicTacToeRouteBuilders.circleClip<void>(
-    builder: (context) => const TicTacToePage(
-      gameMode: TicTacToeGameMode.botEasy,
+    builder: (context) => TicTacToePage(
+      xPlayerStrategy: LocalPlayerStrategy(),
+      oPlayerStrategy: MinimaxBotStrategy.easy(Player.o),
     ),
   ),
 );
 
 void _goBotMedium(BuildContext context) => Navigator.of(context).push(
   TicTacToeRouteBuilders.circleClip<void>(
-    builder: (context) => const TicTacToePage(
-      gameMode: TicTacToeGameMode.botMedium,
+    builder: (context) => TicTacToePage(
+      xPlayerStrategy: LocalPlayerStrategy(),
+      oPlayerStrategy: MinimaxBotStrategy.medium(Player.o),
     ),
   ),
 );
 
 void _goBotHard(BuildContext context) => Navigator.of(context).push(
   TicTacToeRouteBuilders.circleClip<void>(
-    builder: (context) => const TicTacToePage(
-      gameMode: TicTacToeGameMode.botHard,
+    builder: (context) => TicTacToePage(
+      xPlayerStrategy: LocalPlayerStrategy(),
+      oPlayerStrategy: MinimaxBotStrategy.hard(Player.o),
     ),
   ),
 );
 
 void _goBotExpert(BuildContext context) => Navigator.of(context).push(
   TicTacToeRouteBuilders.circleClip<void>(
-    builder: (context) => const TicTacToePage(
-      gameMode: TicTacToeGameMode.botExpert,
+    builder: (context) => TicTacToePage(
+      xPlayerStrategy: LocalPlayerStrategy(),
+      oPlayerStrategy: MinimaxBotStrategy.expert(Player.o),
     ),
   ),
 );
 
 enum GameModeInfo {
-  image0(
+  local(
     'Local players',
     Colors.lightBlue,
     _goLocalPlayers,
   ),
-  image1(
+  network(
+    'Network players',
+    Colors.indigoAccent,
+    _goNetworkPlayers,
+  ),
+  botEasy(
     'Bot easy',
     Colors.lime,
     _goBotEasy,
   ),
-  image2(
+  botMedium(
     'Bot medium',
     Colors.orangeAccent,
     _goBotMedium,
   ),
-  image3(
+  botHard(
     'Bot hard',
     Colors.redAccent,
     _goBotHard,
   ),
-  image4(
+  botExpert(
     'Bot expert',
     Colors.purpleAccent,
     _goBotExpert,
@@ -134,31 +153,29 @@ class GameModeCard extends StatelessWidget {
   Widget build(BuildContext context) => Material(
     color: gameModeInfo.color,
     shape: RoundedRectangleBorder(
-      side: const BorderSide(color: Colors.grey, width: 8),
       borderRadius: BorderRadius.circular(30),
     ),
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: onTap,
       child: Stack(
-        alignment: .bottomStart,
         children: <Widget>[
-          SizedBox.expand(
-            child: Container(),
-          ),
-          Padding(
-            padding: const .all(18),
-            child: Text(
-              gameModeInfo.title,
-              overflow: .clip,
-              softWrap: false,
-              style:
-                  Theme.of(
-                    context,
-                  ).textTheme.headlineLarge?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
+          Align(
+            alignment: .bottomStart,
+            child: Padding(
+              padding: const .all(18),
+              child: Text(
+                gameModeInfo.title,
+                overflow: .clip,
+                softWrap: false,
+                style:
+                    Theme.of(
+                      context,
+                    ).textTheme.headlineLarge?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+              ),
             ),
           ),
         ],

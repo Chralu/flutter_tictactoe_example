@@ -6,7 +6,7 @@ import 'package:bloc/bloc.dart';
 import 'package:tictactoe/tictactoe/cubit/tictactoe_state.dart';
 import 'package:tictactoe/tictactoe/domain/models/player.dart';
 import 'package:tictactoe/tictactoe/domain/models/tictactoe_board.dart';
-import 'package:tictactoe/tictactoe/domain/player_strategy.dart';
+import 'package:tictactoe/tictactoe/domain/strategies/player_strategy.dart';
 
 class TicTacToeCubit extends Cubit<TicTacToeState> {
   TicTacToeCubit({
