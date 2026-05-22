@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:tictactoe/core/widgets/circle.clipper.dart';
+import 'package:tictactoe/core/presentation/widgets/circle.clipper.dart';
 
 class TicTacToeRouteBuilders {
   /// Creates a route transition builder from the clipeer

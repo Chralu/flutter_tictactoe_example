@@ -13,8 +13,10 @@ abstract class PlayerStrategy {
   });
 }
 
+abstract class LocalPlayerStrategyI extends PlayerStrategy {}
+
 /// Strategy for human players that listens to UI input.
-class LocalPlayerStrategy implements PlayerStrategy {
+class LocalPlayerStrategy implements LocalPlayerStrategyI {
   final _moveController = StreamController<int>.broadcast();
 
   /// Call this method when the user taps a cell in the UI.

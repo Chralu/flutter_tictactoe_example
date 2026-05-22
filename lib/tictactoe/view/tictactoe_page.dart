@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tictactoe/core/widgets/animations.dart';
+import 'package:tictactoe/core/core.dart';
 import 'package:tictactoe/l10n/l10n.dart';
 import 'package:tictactoe/theme/theme.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
@@ -9,19 +9,21 @@ import 'package:tictactoe/tictactoe/widgets/tictactoe_board_view.dart';
 
 class TicTacToePage extends StatelessWidget {
   const TicTacToePage({
-    required this.gameMode,
+    required this.xPlayerStrategy,
+    required this.oPlayerStrategy,
     super.key,
   });
 
-  final TicTacToeGameMode gameMode;
+  final PlayerStrategy xPlayerStrategy;
+  final PlayerStrategy oPlayerStrategy;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => TicTacToeCubit(
         dimension: 3,
-        xPlayer: LocalPlayerStrategy(),
-        oPlayer: gameMode.buildSecondPlayerStrategy(),
+        xPlayer: xPlayerStrategy,
+        oPlayer: oPlayerStrategy,
       )..startGame(),
       child: const TicTacToeView(),
     );

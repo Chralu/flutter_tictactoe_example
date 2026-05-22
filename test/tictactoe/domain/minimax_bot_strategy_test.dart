@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tictactoe/tictactoe/domain/minimax_bot_strategy.dart';
 import 'package:tictactoe/tictactoe/domain/models/player.dart';
 import 'package:tictactoe/tictactoe/domain/models/tictactoe_board.dart';
+import 'package:tictactoe/tictactoe/domain/strategies/minimax_bot_strategy.dart';
 
 void main() {
   group('MinimaxBotStrategy', () {

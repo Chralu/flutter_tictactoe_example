@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:tictactoe/tictactoe/domain/models/player.dart';
 import 'package:tictactoe/tictactoe/domain/models/tictactoe_board.dart';
-import 'package:tictactoe/tictactoe/domain/player_strategy.dart';
+import 'package:tictactoe/tictactoe/domain/strategies/player_strategy.dart';
 
 enum GameStatus { pause, ongoing, xWins, oWins, draw }
 

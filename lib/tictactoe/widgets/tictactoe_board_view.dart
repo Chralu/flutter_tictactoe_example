@@ -14,7 +14,7 @@ class TicTacToeBoardView extends StatelessWidget {
     );
 
     final currentPlayerStrategy = context
-        .select<TicTacToeCubit, PlayerStrategy?>(
+        .select<TicTacToeCubit, PlayerStrategy>(
           (value) => value.state.currentPlayerStrategy,
         );
     final isLocalPlayer = currentPlayerStrategy is LocalPlayerStrategy;
