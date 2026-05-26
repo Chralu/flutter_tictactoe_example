@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:tictactoe/core/core.dart';
+import 'package:tictactoe/l10n/gen/app_localizations.dart';
 import 'package:tictactoe/matchmaking/matchmaking.dart';
 import 'package:tictactoe/tictactoe/tictactoe.dart';
 
@@ -60,41 +61,43 @@ void _goBotExpert(BuildContext context) => Navigator.of(context).push(
 
 enum GameModeInfo {
   local(
-    'Local players',
     Colors.lightBlue,
     _goLocalPlayers,
   ),
   network(
-    'Network players',
     Colors.indigoAccent,
     _goNetworkPlayers,
   ),
   botEasy(
-    'Bot easy',
     Colors.lime,
     _goBotEasy,
   ),
   botMedium(
-    'Bot medium',
     Colors.orangeAccent,
     _goBotMedium,
   ),
   botHard(
-    'Bot hard',
     Colors.redAccent,
     _goBotHard,
   ),
   botExpert(
-    'Bot expert',
     Colors.purpleAccent,
     _goBotExpert,
   ),
   ;
 
-  const GameModeInfo(this.title, this.color, this.onTap);
-  final String title;
+  const GameModeInfo(this.color, this.onTap);
   final Color color;
   final void Function(BuildContext context) onTap;
+
+  String title(AppLocalizations localizations) => switch (this) {
+    local => localizations.gameModeLocal,
+    network => localizations.gameModeNetwork,
+    botEasy => localizations.gameModeBotEasy,
+    botMedium => localizations.gameModeBotMedium,
+    botHard => localizations.gameModeBotHard,
+    botExpert => localizations.gameModeBotExpert,
+  };
 }
 
 class GameModesCarousel extends StatefulWidget {
@@ -164,7 +167,7 @@ class GameModeCard extends StatelessWidget {
             child: Padding(
               padding: const .all(18),
               child: Text(
-                gameModeInfo.title,
+                gameModeInfo.title(AppLocalizations.of(context)),
                 overflow: .clip,
                 softWrap: false,
                 style:

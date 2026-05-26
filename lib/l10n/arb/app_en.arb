@@ -47,25 +47,9 @@
     "@resetGameButton": {
         "description": "Label for the reset game button"
     },
-    "networkConnectionFailed": "Network connection failed",
-    "@networkConnectionFailed": {
-        "description": "Error message for network connection failures"
-    },
-    "gameNotFound": "Game not found",
-    "@gameNotFound": {
-        "description": "Error message when game cannot be found"
-    },
-    "invalidMove": "Invalid move",
-    "@invalidMove": {
-        "description": "Error message for invalid game moves"
-    },
     "matchmakingFailed": "Matchmaking failed",
     "@matchmakingFailed": {
         "description": "Error message for matchmaking failures"
-    },
-    "gameSessionEnded": "Game session ended",
-    "@gameSessionEnded": {
-        "description": "Error message when game session ends unexpectedly"
     },
     "initializingMatchmaking": "Initializing matchmaking...",
     "@initializingMatchmaking": {

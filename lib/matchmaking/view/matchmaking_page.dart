@@ -31,9 +31,10 @@ class MatchmakingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final localizations = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Find Opponent'),
+        title: Text(localizations.findOpponent),
       ),
       body: Center(
         child:
