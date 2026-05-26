@@ -20,151 +20,49 @@ This project contains 3 flavors:
 
 To run the desired flavor either use the launch configuration in VSCode/Android Studio or use the following commands:
 
-```sh
+```bash
 # Development
-$ flutter run --flavor development --target lib/main_development.dart
+flutter run --flavor development --target lib/main_development.dart
 
 # Staging
-$ flutter run --flavor staging --target lib/main_staging.dart
+flutter run --flavor staging --target lib/main_staging.dart
 
 # Production
-$ flutter run --flavor production --target lib/main_production.dart
+flutter run --flavor production --target lib/main_production.dart
 ```
 
-_\*Tictactoe works on iOS, Android, Web, and Windows._
+*Tictactoe works on iOS, Android, Web, and Windows.*
 
 ---
 
-## Running Tests 🧪
+## Features
 
-To run all unit and widget tests use the following command:
+### Local two players
+Two players on the same device.
 
-```sh
-$ very_good test --coverage --test-randomize-ordering-seed random
-```
+### VS Bot
+Bot uses minimax algorithm. Choose between 4 difficulty levels.
 
-To view the generated coverage report you can use [lcov](https://github.com/linux-test-project/lcov).
+### VS human over network
+Experiment with [Nostr](https://github.com/nostr-protocol) for the network multiplayer game.
 
-```sh
-# Generate Coverage Report
-$ genhtml coverage/lcov.info -o coverage/
+## Roadmap / Improvements
 
-# Open Coverage Report
-$ open coverage/index.html
-```
+Here is a list of improvements which could benefit the game.
 
----
+### Global Matchmaking operation
+Right now, matchmaking operation state lives only in the Matchmaking screen.
+Because of the Nostr usage, matchmaking operations have a fixed (1 minute) TTL. This might cause issues when user goes/leaves the matchmaking screen too quickly.
 
-## Bloc Lints 🔍
+#### Solution:
+- We should keep the matchmaking cubit alive during the entire application lifespan.
+- We should persist running matchmaking operation, and restore it when application is killed/restarted.
 
-This project uses the [bloc_lint](https://pub.dev/packages/bloc_lint) package to enforce best practices using [bloc](https://pub.dev/packages/bloc).
+### Nostr connection resilience
+Nostr strength relies on decentralization. Our Nostr client is pretty simple for now, and only connects to one Nostr relay.
+When the relay becomes unavailable, the network game breaks.
 
-To validate linter errors, run
-
-```bash
-dart run bloc_tools:bloc lint .
-```
-
-You can also validate with VSCode-based IDEs using the [official bloc extension](https://marketplace.visualstudio.com/items?itemName=FelixAngelov.bloc).
-
-To learn more, visit https://bloclibrary.dev/lint/
-
----
-
-## Working with Translations 🌐
-
-This project follows the [official internationalization guide for Flutter][internationalization_link] using [ARB files][arb_documentation_link] for translations.
-
-### Adding Strings
-
-1. To add a new localizable string, open the `app_en.arb` file at `lib/l10n/arb/app_en.arb` and add a new key/value pair with the relevant description (optional):
-
-```arb
-{
-    "@@locale": "en",
-    "counterAppBarTitle": "Counter",
-    "@counterAppBarTitle": {
-        "description": "Text shown in the AppBar of the Counter Page"
-    },
-    "helloWorld": "Hello World",
-    "@helloWorld": {
-        "description": "Hello World greeting."
-    }
-}
-```
-
-1. Use the new string:
-
-```dart
-import 'package:tictactoe/l10n/l10n.dart';
-
-@override
-Widget build(BuildContext context) {
-  final l10n = context.l10n;
-  return Text(l10n.helloWorld);
-}
-```
-
-### Adding Supported Locales
-
-Update the `CFBundleLocalizations` array in the `Info.plist` at `ios/Runner/Info.plist` to include the new locale.
-
-```xml
-    ...
-
-    <key>CFBundleLocalizations</key>
-	<array>
-		<string>en</string>
-		<string>es</string>
-	</array>
-
-    ...
-```
-
-### Adding Translations
-
-1. For each supported locale, add a new ARB file in `lib/l10n/arb`:
-
-```
-├── l10n
-│   ├── arb
-│   │   ├── app_en.arb
-│   │   └── app_es.arb
-```
-
-1. Add the translated strings to the new `.arb` file:
-
-`app_es.arb`
-
-```arb
-{
-    "@@locale": "es",
-    "counterAppBarTitle": "Contador",
-    "@counterAppBarTitle": {
-        "description": "Texto mostrado en la AppBar de la página del contador"
-    },
-    "helloWorld": "Hola Mundo",
-    "@helloWorld": {
-        "description": "Saludo Hola Mundo."
-    }    
-}
-```
-
-### Generating Translations
-
-To use the latest translations changes, you will need to generate them:
-
-```sh
-flutter gen-l10n --arb-dir="lib/l10n/arb"
-```
-
-Alternatively, run `flutter run` and code generation will take place automatically.
-
-[coverage_badge]: coverage_badge.svg
-[internationalization_link]: https://docs.flutter.dev/ui/internationalization
-[arb_documentation_link]: https://github.com/google/app-resource-bundle
-[license_badge]: https://img.shields.io/badge/license-MIT-blue.svg
-[license_link]: https://opensource.org/licenses/MIT
-[very_good_analysis_badge]: https://img.shields.io/badge/style-very_good_analysis-B22C89.svg
-[very_good_analysis_link]: https://pub.dev/packages/very_good_analysis
-[very_good_cli_link]: https://github.com/VeryGoodOpenSource/very_good_cli
+#### Solution:
+- We should keep connection on a list of reliable Nostr relays
+- Events should be published to a maximum of connected Nostr relays
+- Queries should be made upon a maximum of connected Nostr relays. Results deduplication would be mandatory.
